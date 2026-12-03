@@ -1541,3 +1541,56 @@
   		align-items: flex-start;
   	}
   }
+
+
+  /* ==============================
+  11. Loading Spinner/Preloader
+  ================================= */
+  
+      /* Full-screen overlay covering the page initially */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background-color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.25s ease-out, visibility 0.25s ease-out;
+    }
+
+    /* Hidden state triggered by JS */
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* SVG Bars Sizing & Color */
+    .spinner-bars {
+      width: 124px;
+      height: 124px;
+      fill: #2563eb;
+    }
+
+    /* Staggered fade animation to create the spinning illusion */
+    .spinner-bars rect {
+      animation: bar-fade 0.8s linear infinite;
+    }
+
+    .spinner-bars rect:nth-child(1) { animation-delay: -0.7s; }
+    .spinner-bars rect:nth-child(2) { animation-delay: -0.6s; }
+    .spinner-bars rect:nth-child(3) { animation-delay: -0.5s; }
+    .spinner-bars rect:nth-child(4) { animation-delay: -0.4s; }
+    .spinner-bars rect:nth-child(5) { animation-delay: -0.3s; }
+    .spinner-bars rect:nth-child(6) { animation-delay: -0.2s; }
+    .spinner-bars rect:nth-child(7) { animation-delay: -0.1s; }
+    .spinner-bars rect:nth-child(8) { animation-delay: 0s; }
+
+    @keyframes bar-fade {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.15;
+      }
+    }

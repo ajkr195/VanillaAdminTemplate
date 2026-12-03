@@ -616,3 +616,25 @@ const start = performance.now(), duration = 800;
     });
     if (now - start < duration) requestAnimationFrame(tick);
 })(start);
+
+/* ========================
+10. Preloader Inicators
+=========================== */
+
+    const startTime = Date.now();
+    const minDisplayTime = 1000; // 500ms minimum display time
+
+    window.addEventListener('load', () => {
+      const elapsedTime = Date.now() - startTime;
+      const remainingTime = Math.max(0, minDisplayTime - elapsedTime);
+
+      setTimeout(() => {
+        const preloader = document.getElementById('preloader');
+        preloader.classList.add('hidden');
+
+        // Remove element from DOM after CSS fade-out completes
+        preloader.addEventListener('transitionend', () => {
+          preloader.remove();
+        });
+      }, remainingTime);
+    });
