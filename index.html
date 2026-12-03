@@ -28,6 +28,7 @@
       --bg-surface-hover: #f8fafc;
       --bg-input: #f1f5f9;
       --bg-badge-neutral: #e2e8f0;
+	  --track: #dde2f0;
 
       --text-primary: #0f172a;
       --text-secondary: #475569;
@@ -68,6 +69,7 @@
       --radius-full: 9999px;
       --transition-fast: 160ms cubic-bezier(0.4, 0, 0.2, 1);
       --transition-smooth: 260ms cubic-bezier(0.4, 0, 0.2, 1);
+	  
     }
 
     [data-theme="dark"] {
@@ -1451,6 +1453,48 @@
         max-width: 200px;
       }
     }
+
+    .linear-value { font-size: 1.5rem; font-weight: 700; }
+
+    .bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: var(--track);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill { width: 0%; height: 100%; border-radius: 999px; }
+
+    .circle-body { display: flex; align-items: center; gap: 1rem; }
+
+    .ring {
+      width: 82px;
+      height: 82px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .ring::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+    }
+
+    .ring span { position: relative; z-index: 1; font-weight: 700; font-size: 0.95rem; }
+    .ring-meta h3 { font-size: 0.95rem; margin-bottom: 0.15rem; }
+    .ring-meta p { font-size: 0.82rem; color: var(--muted); }
+
+    @media (max-width: 480px) {
+      .circle-body { flex-direction: column; align-items: flex-start; }
+    }
+	
+	
   </style>
 </head>
 <body>
@@ -1977,6 +2021,94 @@
             </div>
           </article>
         </section>
+
+
+        <section class="kpi-grid" aria-label="Key Performance Indicators">
+        <article class="card kpi-card" data-type="linear" data-target="78" data-color="#38bdf8">
+          <div class="kpi-top"><span class="kpi-label">Network Bandwidth</span><span class="card-tag">Monthly</span></div>
+          <div class="card-body">
+            <span class="card-tag">780 GB / 1 TB</span>
+            <div class="linear-value">0%</div>
+            <div class="bar-wrap"><div class="bar-fill"></div></div>
+          </div>
+          <div class="kpi-footer"><span>Resets on the 1st of next month</span></div>
+        </article>
+
+        <article class="card kpi-card" data-type="linear" data-target="68" data-color="#34d399">
+          <div class="kpi-top"><span class="kpi-label">Storage Quota</span><span class="card-tag">Volumes</span></div>
+          <div class="card-body">
+            <span class="card-tag">136 GB / 200 GB</span>
+            <div class="linear-value">0%</div>
+            <div class="bar-wrap"><div class="bar-fill"></div></div>
+          </div>
+          <div class="kpi-footer"><span>64 GB available across 3 disks</span></div>
+        </article>
+
+        <article class="card kpi-card" data-type="linear" data-target="92" data-color="#fbbf24">
+          <div class="kpi-top"><span class="kpi-label">Q4 Sprint Goal</span><span class="card-tag">Roadmap</span></div>
+          <div class="card-body">
+            <span class="card-tag">46 / 50 tasks</span>
+            <div class="linear-value">0%</div>
+            <div class="bar-wrap"><div class="bar-fill"></div></div>
+          </div>
+          <div class="kpi-footer"><span>4 tasks remaining before freeze</span></div>
+        </article>
+		
+
+
+        <article class="card kpi-card" data-type="linear" data-target="28" data-color="#a78bfa">
+          <div class="kpi-top"><span class="kpi-label">Backup Verification</span><span class="card-tag">Snapshots</span></div>
+          <div class="card-body">
+            <span class="card-tag">22 / 80 nodes</span>
+            <div class="linear-value">0%</div>
+            <div class="bar-wrap"><div class="bar-fill"></div></div>
+          </div>
+          <div class="kpi-footer"><span>Automated check running hourly</span></div>
+        </article>
+        </section>		
+
+
+        <section class="kpi-grid" aria-label="Key Performance Indicators">
+        <article class="card kpi-card" data-type="circle" data-target="50" data-color="#38bdf8">
+          <div class="kpi-top"><span class="kpi-label">CPU Load</span><span class="card-tag">Compute</span></div>
+          <div class="card-body circle-body">
+            <div class="ring"><span>0%</span></div>
+            <div class="ring-meta"><h3>Active Cores</h3><p>4 of 8 cores active</p></div>
+          </div>
+          <div class="kpi-footer"><span>Average load: 1.42 (15m)</span></div>
+        </article>
+
+        <article class="card kpi-card" data-type="circle" data-target="84" data-color="#34d399">
+          <div class="kpi-top"><span class="kpi-label">Memory Usage</span><span class="card-tag">RAM</span></div>
+          <div class="card-body circle-body">
+            <div class="ring"><span>0%</span></div>
+            <div class="ring-meta"><h3>Heap &amp; Pool</h3><p>26.8 GB / 32 GB</p></div>
+          </div>
+          <div class="kpi-footer"><span>Includes 4.1 GB page cache</span></div>
+        </article>
+
+        <article class="card kpi-card" data-type="circle" data-target="91" data-color="#fbbf24">
+          <div class="kpi-top"><span class="kpi-label">Cache Hit Rate</span><span class="card-tag">Redis</span></div>
+          <div class="card-body circle-body">
+            <div class="ring"><span>0%</span></div>
+            <div class="ring-meta"><h3>Key Efficiency</h3><p>Last 24 hours</p></div>
+          </div>
+          <div class="kpi-footer"><span>p99 read latency: 1.2 ms</span></div>
+        </article>
+		
+
+
+        <article class="card kpi-card" data-type="circle" data-target="19" data-color="#fb7185">
+          <div class="kpi-top"><span class="kpi-label">Error Budget</span><span class="card-tag">SLO</span></div>
+          <div class="card-body circle-body">
+            <div class="ring"><span>0%</span></div>
+            <div class="ring-meta"><h3>Burn Rate</h3><p>19% monthly burn</p></div>
+          </div>
+          <div class="kpi-footer"><span>Target availability: 99.95%</span></div>
+        </article>
+        </section>	
+
+
 
         <!-- Analytics Chart & Recent Activity Grid -->
         <section class="analytics-grid" aria-label="Analytics and Activity">
@@ -2711,6 +2843,38 @@
       renderOrdersTable();
       drawAnalyticsChart();
     })();
+	
+	
+	const cards = [...document.querySelectorAll("[data-type]")].map((el) => ({
+      type: el.dataset.type,
+      target: Number(el.dataset.target),
+      color: el.dataset.color,
+      fill: el.querySelector(".bar-fill"),
+      linearText: el.querySelector(".linear-value"),
+      ring: el.querySelector(".ring"),
+      ringText: el.querySelector(".ring span")
+    }));
+
+    cards.forEach((c) => {
+      if (c.fill) c.fill.style.background = c.color;
+      if (c.ring) c.ring.style.background = `conic-gradient(${c.color} 0deg, var(--track) 0deg)`;
+    });
+
+    const start = performance.now(), duration = 800;
+    (function tick(now) {
+      const e = 1 - Math.pow(1 - Math.min(1, (now - start) / duration), 3);
+      cards.forEach((c) => {
+        const v = c.target * e, pct = Math.round(v) + "%";
+        if (c.type === "linear") {
+          c.fill.style.width = v + "%";
+          c.linearText.textContent = pct;
+        } else {
+          c.ring.style.background = `conic-gradient(${c.color} ${(v / 100) * 360}deg, var(--track) 0deg)`;
+          c.ringText.textContent = pct;
+        }
+      });
+      if (now - start < duration) requestAnimationFrame(tick);
+    })(start);
   </script>
 </body>
 </html>
