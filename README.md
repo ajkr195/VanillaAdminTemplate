@@ -1,6 +1,9 @@
 # Vanilla Admin Template
-Vanilla Admin Template with pure html, css and vanilla JS. Zero framework. Includes light and dark theme.
+Vanilla Admin Template with pure html, css and vanilla JS. Zero framework. 
+
+Includes light and dark theme.
 Top bar, accordion style multi level menu sidebar, filter table, dropdown menu, cards, circular and linear progress indicators. 
+
 Fully responsive for small and large display devices.
 
 <h4> Light Mode </h4>
